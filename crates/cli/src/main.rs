@@ -1,7 +1,6 @@
-use std::path::{Path, PathBuf};
-use clap::Parser;
 use anyhow::{Context, Result};
-
+use clap::Parser;
+use std::path::{Path, PathBuf};
 
 /// A simple CLI tool for processing files.
 #[derive(Parser, Debug)]
@@ -19,7 +18,8 @@ struct Args {
 /// Temporary function until the core library is implemented.
 /// FIXME: change after core
 fn read_file(path: &Path) -> Result<Vec<u8>> {
-    let bytes = std::fs::read(path).with_context(|| format!("Failed to read file: {}", path.to_str().unwrap()))?;
+    let bytes = std::fs::read(path)
+        .with_context(|| format!("Failed to read file: {}", path.to_str().unwrap()))?;
 
     if bytes.is_empty() {
         anyhow::bail!("File is empty: {}", path.to_str().unwrap());
@@ -33,8 +33,10 @@ fn main() -> Result<()> {
     let args = Args::parse();
     let input = read_file(&args.input)?;
     println!("Input file size: {} bytes", input.len());
-    if args.output.is_empty(){
-        println!("Output file path not set. Using default output directory, and random file name. Will be printed to console.");
+    if args.output.is_empty() {
+        println!(
+            "Output file path not set. Using default output directory, and random file name. Will be printed to console."
+        );
     }
     println!("No core library functionality implemented yet.");
     println!("exiting...");
