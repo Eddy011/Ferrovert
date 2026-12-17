@@ -1,6 +1,6 @@
 use crate::model::Document;
 
-mod pdf;
+pub(crate) mod pdf;
 
 pub trait Writer {
     fn write(&self, doc: &Document) -> Result<(), crate::error::ReadError>;
