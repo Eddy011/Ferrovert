@@ -1,4 +1,4 @@
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use clap::Parser;
 use anyhow::{Context, Result};
 
@@ -8,21 +8,21 @@ use anyhow::{Context, Result};
 #[command(version, about, long_about = None)]
 struct Args {
     /// Input file
-    #[arg(short)]
-    i: String,
+    #[arg()]
+    input: PathBuf,
     /// Output file
-    #[arg(short)]
-    o: String,
+    #[arg(short = 'o', long = "Output")]
+    output: String,
 }
 
 /// Reads the contents of a file and returns it as a vector of bytes.
 /// Temporary function until the core library is implemented.
 /// FIXME: change after core
-fn read_file(path: &str) -> Result<Vec<u8>> {
-    let bytes = std::fs::read(path).with_context(|| format!("Failed to read file: {}", path))?;
+fn read_file(path: &Path) -> Result<Vec<u8>> {
+    let bytes = std::fs::read(path).with_context(|| format!("Failed to read file: {}", path.to_str().unwrap()))?;
 
     if bytes.is_empty() {
-        anyhow::bail!("File is empty: {}", path);
+        anyhow::bail!("File is empty: {}", path.to_str().unwrap());
     }
 
     Ok(bytes)
@@ -31,7 +31,7 @@ fn read_file(path: &str) -> Result<Vec<u8>> {
 ///Placeholder code until the core library is implemented
 fn main() -> Result<()> {
     let args = Args::parse();
-    let input = read_file(&args.i)?;
+    let input = read_file(&args.input)?;
     println!("Input file size: {} bytes", input.len());
     println!("No core library functionality implemented yet.");
     println!("exiting...");
