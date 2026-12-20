@@ -7,4 +7,4 @@ edition = "2024"
 quick-xml = "0.42.0"
 thiserror = "2.0.21"
 zip = "9.9.0"
-
+printpdf = "0.14.0"
