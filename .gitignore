@@ -1,3 +1,5 @@
 .idea
 /target
 **/**/target
+/test_documents
+/test_output

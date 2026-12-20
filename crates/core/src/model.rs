@@ -1,16 +1,17 @@
+#[derive(Debug)]
 pub struct Document {
     pub blocks: Vec<Block>,
 }
-
+#[derive(Debug)]
 pub enum Block {
     Paragraph(Vec<Inline>),
 }
-
+#[derive(Debug)]
 pub enum Inline {
     Text { text: String, style: Style },
     LineBreak,
 }
-
+#[derive(Debug)]
 pub struct Style {
     pub bold: bool,
     pub italic: bool,

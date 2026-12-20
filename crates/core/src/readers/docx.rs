@@ -12,7 +12,9 @@ impl Reader for Docx {
     fn read(&self, bytes: &[u8]) -> Result<Document, ReadError> {
         let mut archive = zip::ZipArchive::new(Cursor::new(bytes))?;
         let mut xml = String::new();
-        archive.by_name("word/document.xml")?.read_to_string(&mut xml)?;
+        archive
+            .by_name("word/document.xml")?
+            .read_to_string(&mut xml)?;
         parse_document_xml(&xml)
     }
 }
@@ -30,7 +32,9 @@ fn parse_document_xml(xml: &str) -> Result<Document, ReadError> {
                 "w:t" => text = Some(String::new()),
                 _ => {}
             },
-            Event::Empty(e) if e.name().as_ref() == "w:p" => blocks.push(Block::Paragraph(Vec::new())),
+            Event::Empty(e) if e.name().as_ref() == "w:p" => {
+                blocks.push(Block::Paragraph(Vec::new()))
+            }
             Event::End(e) => match e.name().as_ref() {
                 "w:p" => {
                     if let Some(inlines) = paragraph.take() {
@@ -40,7 +44,10 @@ fn parse_document_xml(xml: &str) -> Result<Document, ReadError> {
                 "w:t" => {
                     if let (Some(t), Some(inlines)) = (text.take(), paragraph.as_mut()) {
                         if !t.is_empty() {
-                            inlines.push(Inline::Text { text: t, style: plain() });
+                            inlines.push(Inline::Text {
+                                text: t,
+                                style: plain(),
+                            });
                         }
                     }
                 }
@@ -69,5 +76,10 @@ fn parse_document_xml(xml: &str) -> Result<Document, ReadError> {
 }
 
 fn plain() -> Style {
-    Style { bold: false, italic: false, size: None, font: None }
+    Style {
+        bold: false,
+        italic: false,
+        size: None,
+        font: None,
+    }
 }

@@ -3,16 +3,17 @@ use crate::format::Format::Docx;
 use crate::readers::Reader;
 use crate::writers::Writer;
 
-pub(crate) fn reader_for(format: Format) -> Option<Box<dyn Reader>> {
+pub(crate) fn reader_for(format: Format) -> Result<Box<dyn Reader>, crate::error::ConversionError> {
     match format {
-        Docx => Some(Box::new(crate::readers::docx::Docx)),
-        _ => None,
+        Docx => Ok(Box::new(crate::readers::docx::Docx)),
+        _ => Err(crate::error::ConversionError::UnsupportedInputFormat(format)),
     }
 }
 
-pub(crate) fn writer_for(format: Format) -> Option<Box<dyn Writer>> {
+pub(crate) fn writer_for(format: Format) -> Result<Box<dyn Writer>, crate::error::ConversionError> {
     match format {
-        Format::Pdf => Some(Box::new(crate::writers::pdf::Pdf)),
-        _ => None,
+        Format::Debug => Ok(Box::new(crate::writers::debug::Debug)),
+        Format::Pdf => Ok(Box::new(crate::writers::pdf::Pdf)),
+        _ => Err(crate::error::ConversionError::UnsupportedOutputFormat(format)),
     }
 }

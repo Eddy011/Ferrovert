@@ -1,3 +1,4 @@
+#[derive(Debug)]
 pub enum Format {
     Docx,
     Pdf,
@@ -5,6 +6,7 @@ pub enum Format {
     Jpeg,
     Txt,
     Markdown,
+    Debug,
 }
 
 pub fn detect(bytes: &[u8]) -> Option<Format> {
