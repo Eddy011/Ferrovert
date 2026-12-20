@@ -24,6 +24,4 @@ pub enum ReadError {
 }
 
 #[derive(Error, Debug)]
-pub enum WriteError {
-
-}
+pub enum WriteError {}
