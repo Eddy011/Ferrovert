@@ -5,6 +5,8 @@ pub struct Document {
 #[derive(Debug)]
 pub enum Block {
     Paragraph(Vec<Inline>),
+    /// Temp
+    Heading(),
 }
 #[derive(Debug)]
 pub enum Inline {

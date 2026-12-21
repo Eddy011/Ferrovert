@@ -3,6 +3,8 @@ use thiserror::Error;
 
 #[derive(Error, Debug)]
 pub enum ConversionError {
+    #[error("Unsupported feature: {0}")]
+    UnsupportedFeature(String),
     #[error("Unsupported input format: {0:?}")]
     UnsupportedInputFormat(Format),
     #[error("Unsupported output format: {0:?}")]
@@ -15,6 +17,8 @@ pub enum ConversionError {
 
 #[derive(Error, Debug)]
 pub enum ReadError {
+    #[error("Unsupported feature: {0}")]
+    UnsupportedFeature(String),
     #[error("Could not open Document, possibly due to wrong document: {0}")]
     InvalidZip(#[from] zip::result::ZipError),
     #[error("Could not read Document, possibly due to corruption: {0}")]
@@ -24,4 +28,7 @@ pub enum ReadError {
 }
 
 #[derive(Error, Debug)]
-pub enum WriteError {}
+pub enum WriteError {
+    #[error("Unsupported feature: {0}")]
+    UnsupportedFeature(String),
+}
