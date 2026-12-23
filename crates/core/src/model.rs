@@ -1,4 +1,4 @@
-#[derive(Debug,)]
+#[derive(Debug)]
 pub struct Document {
     pub blocks: Vec<Block>,
 }
